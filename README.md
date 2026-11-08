@@ -22,3 +22,5 @@ Never place the Stripe secret key in frontend/Vite variables or commit it to Git
 
 ## Stripe flow
 Cloudflare Pages Functions under `/functions/api` create Checkout sessions, verify the returned session/subscription, and create Stripe Billing Portal sessions. The browser stores only the Checkout session ID as the local entitlement reference; Stripe remains the source of truth for subscription status.
+
+<!-- Deployment trigger: Cloudflare Pages configuration verified. -->
