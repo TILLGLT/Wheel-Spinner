@@ -26,7 +26,7 @@ export default function SpinnerPage() {
   const [isSpinning, setIsSpinning] = useState(false);
   const [winner, setWinner] = useState<string | null>(null);
   const [showTemplates, setShowTemplates] = useState(false);
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(() => window.innerWidth >= 768);
   const [activeTab, setActiveTab] = useState<TabId>("entries");
   const { upgradeModalOpen, openUpgradeModal, closeUpgradeModal, refreshTier, triggerBillingPortal } = useTier();
   const isPro = useIsPro();
@@ -109,9 +109,9 @@ export default function SpinnerPage() {
   }
 
   return (
-    <div className="flex flex-col h-screen bg-background text-foreground overflow-hidden">
+    <div className="flex flex-col h-[100dvh] min-h-[420px] bg-background text-foreground overflow-hidden">
       {/* Header */}
-      <header className="flex items-center gap-3 px-4 py-3 border-b bg-card/80 backdrop-blur-sm shrink-0">
+      <header className="flex items-center gap-2 sm:gap-3 px-2 sm:px-4 py-2 sm:py-3 border-b bg-card/80 backdrop-blur-sm shrink-0">
         <Button
           variant="ghost"
           size="sm"
@@ -122,11 +122,13 @@ export default function SpinnerPage() {
           {sidebarOpen ? <X size={16} /> : <Menu size={16} />}
         </Button>
 
+        <a href="https://totallyinlove.org" className="shrink-0 text-xs font-medium text-muted-foreground hover:text-foreground underline underline-offset-4" aria-label="Return to Totally In Love">← T-I-L</a>
+
         <input
           type="text"
           value={state.wheelName}
           onChange={(e) => state.setWheelName(e.target.value)}
-          className="text-lg font-bold bg-transparent border-none outline-none flex-1 min-w-0 truncate placeholder-muted-foreground focus:ring-0"
+          className="text-sm sm:text-lg font-bold bg-transparent border-none outline-none flex-1 min-w-0 truncate placeholder-muted-foreground focus:ring-0"
           placeholder="My Wheel"
           data-testid="input-wheel-name"
         />
@@ -180,7 +182,7 @@ export default function SpinnerPage() {
       <div className="flex flex-1 overflow-hidden">
         {/* Sidebar */}
         {sidebarOpen && (
-          <aside className="w-[320px] shrink-0 flex flex-col border-r bg-card overflow-hidden">
+          <aside className="w-full md:w-[320px] shrink-0 flex flex-col border-r bg-card overflow-hidden">
             <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as TabId)} className="flex flex-col h-full">
               <div className="px-3 pt-3 shrink-0">
                 <TabsList className="w-full grid grid-cols-5 h-8">
@@ -245,7 +247,7 @@ export default function SpinnerPage() {
         )}
 
         {/* Main wheel area */}
-        <main className="flex-1 flex items-center justify-center overflow-auto p-6 bg-gradient-to-br from-background to-muted/20">
+        <main className={`${sidebarOpen ? "hidden md:flex" : "flex"} flex-1 min-w-0 items-center justify-center overflow-auto p-2 sm:p-6 bg-gradient-to-br from-background to-muted/20`}>
           <Wheel
             entries={state.entries}
             styles={state.styles}
