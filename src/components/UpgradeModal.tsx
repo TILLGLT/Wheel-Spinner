@@ -39,7 +39,7 @@ export function UpgradeModal({ open, onClose }: UpgradeModalProps) {
 
           <div className="rounded-xl border-2 border-primary/30 bg-primary/5 p-4 flex flex-col gap-2">
             <div className="flex items-center gap-2"><Zap size={16} className="text-primary" /><span className="font-semibold text-sm">Wheel Spinner Pro</span></div>
-            <p className="text-xs text-muted-foreground">Secure checkout and subscription management are handled by Stripe.</p>
+            <p className="text-xs text-muted-foreground">Premium checkout is being updated. The free spinner remains available while secure purchases are paused.</p>
           </div>
 
           <ul className="text-sm text-muted-foreground flex flex-col gap-1.5">
@@ -62,13 +62,13 @@ export function UpgradeModal({ open, onClose }: UpgradeModalProps) {
           )}
 
           <Button
-            onClick={handleUpgrade}
-            disabled={loading}
+            disabled
+            aria-disabled="true"
             className="w-full gap-2"
             data-testid="button-upgrade"
           >
             <Lock size={14} />
-            {loading ? "Redirecting…" : "Upgrade with Stripe"}
+            Premium purchases temporarily unavailable
           </Button>
           <Button variant="ghost" onClick={onClose} className="w-full text-xs" data-testid="button-upgrade-cancel">
             Maybe later
