@@ -1,9 +1,6 @@
-import { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { useTier } from "@/contexts/TierContext";
-import { Sparkles, Lock, Star, Zap } from "lucide-react";
+import { Sparkles, Lock, Zap } from "lucide-react";
 
 interface UpgradeModalProps {
   open: boolean;
@@ -11,17 +8,6 @@ interface UpgradeModalProps {
 }
 
 export function UpgradeModal({ open, onClose }: UpgradeModalProps) {
-  const { triggerCheckout } = useTier();
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  const handleUpgrade = async () => {
-    setLoading(true);
-    setError(null);
-    const result = await triggerCheckout();
-    if (result.error) { setError(result.error); setLoading(false); }
-  };
-
   return (
     <Dialog open={open} onOpenChange={onClose}>
       <DialogContent className="sm:max-w-sm" data-testid="upgrade-modal">
@@ -56,10 +42,6 @@ export function UpgradeModal({ open, onClose }: UpgradeModalProps) {
               </li>
             ))}
           </ul>
-
-          {error && (
-            <p className="text-xs text-destructive">{error}</p>
-          )}
 
           <Button
             disabled
