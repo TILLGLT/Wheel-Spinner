@@ -111,6 +111,8 @@ export function useWheelState() {
   const hasPendingEditsRef = useRef(false);
   const [isSharedView, setIsSharedView] = useState(false);
   const [isLoadingShared, setIsLoadingShared] = useState(false);
+  // Persist only after the owner’s local state has been loaded; shared links are read-only.
+  const [storageReady, setStorageReady] = useState(false);
 
   useEffect(() => {
     if (initialized.current) return;
@@ -150,23 +152,27 @@ export function useWheelState() {
         setSavedWheels(JSON.parse(savedRaw));
       } catch {}
     }
+    setStorageReady(true);
   }, []);
 
   useEffect(() => {
-    if (!initialized.current) return;
+    if (!storageReady || isSharedView) return;
     const state = { wheelName, entries, styles, history, activeWheelId };
     saveToStorage(state);
+  }, [storageReady, isSharedView, wheelName, entries, styles, history, activeWheelId]);
+
+  useEffect(() => {
     if (styles.darkMode) {
       document.documentElement.classList.add("dark");
     } else {
       document.documentElement.classList.remove("dark");
     }
-  }, [wheelName, entries, styles, history, activeWheelId]);
+  }, [styles.darkMode]);
 
   useEffect(() => {
-    if (!initialized.current) return;
+    if (!storageReady || isSharedView) return;
     localStorage.setItem("wheel-saved", JSON.stringify(savedWheels));
-  }, [savedWheels]);
+  }, [storageReady, isSharedView, savedWheels]);
 
   const performAutoSave = useCallback(async (
     id: string, currentEntries: WheelEntry[], currentStyles: WheelStyles, currentName: string,
@@ -179,7 +185,7 @@ export function useWheelState() {
   }, []);
 
   useEffect(() => {
-    if (!initialized.current) return;
+    if (!storageReady || isSharedView) return;
     if (!activeWheelId) return;
 
     const currentSnapshot = makeSnapshot(entries, styles, wheelName);
@@ -194,7 +200,7 @@ export function useWheelState() {
     return () => {
       if (autoSaveTimerRef.current) clearTimeout(autoSaveTimerRef.current);
     };
-  }, [entries, styles, wheelName, activeWheelId, performAutoSave]);
+  }, [storageReady, isSharedView, entries, styles, wheelName, activeWheelId, performAutoSave]);
 
   const addEntry = useCallback((text: string) => {
     const trimmed = text.trim();
